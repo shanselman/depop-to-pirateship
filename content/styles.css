@@ -1,0 +1,118 @@
+/* Depop to Pirate Ship Extension Styles */
+/* Namespaced with dtp- prefix to avoid conflicts */
+
+/* Button container */
+.dtp-button-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Base button styles */
+.dtp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.dtp-button:focus {
+  outline: 2px solid #4a90d9;
+  outline-offset: 2px;
+}
+
+.dtp-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Primary button - stands out */
+.dtp-button--primary {
+  background: linear-gradient(135deg, #4a90d9 0%, #357abd 100%);
+  color: white;
+  box-shadow: 0 2px 4px rgba(74, 144, 217, 0.3);
+}
+
+.dtp-button--primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #5a9fe8 0%, #4089cc 100%);
+  box-shadow: 0 4px 8px rgba(74, 144, 217, 0.4);
+  transform: translateY(-1px);
+}
+
+.dtp-button--primary:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(74, 144, 217, 0.3);
+}
+
+/* Secondary button - subtle */
+.dtp-button--secondary {
+  background: #f5f5f5;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.dtp-button--secondary:hover:not(:disabled) {
+  background: #eee;
+  border-color: #ccc;
+}
+
+/* Toast notifications */
+.dtp-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 999999;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  max-width: 350px;
+  word-wrap: break-word;
+}
+
+.dtp-toast--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dtp-toast--success {
+  background: linear-gradient(135deg, #34a853 0%, #2d8f47 100%);
+}
+
+.dtp-toast--error {
+  background: linear-gradient(135deg, #ea4335 0%, #c5221f 100%);
+}
+
+.dtp-toast--info {
+  background: linear-gradient(135deg, #4a90d9 0%, #357abd 100%);
+}
+
+.dtp-toast--warning {
+  background: linear-gradient(135deg, #fbbc04 0%, #e5a800 100%);
+  color: #333;
+}
+
+/* Ensure our styles don't get overridden */
+.dtp-button-container,
+.dtp-button,
+.dtp-toast {
+  box-sizing: border-box !important;
+}

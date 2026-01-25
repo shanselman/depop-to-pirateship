@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Depop to Pirate Ship</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <h1>📦 Depop → Pirate Ship</h1>
+    </header>
+
+    <main class="content">
+      <!-- Empty state -->
+      <div id="empty-state" class="state">
+        <div class="empty-icon">📋</div>
+        <p>No address captured yet.</p>
+        <p class="hint">Go to a Depop order page and click "Capture Address"</p>
+      </div>
+
+      <!-- Loaded state -->
+      <div id="loaded-state" class="state hidden">
+        <div class="address-card">
+          <div class="address-label">Captured Address</div>
+          <pre id="address-display" class="address-text"></pre>
+          <div class="address-meta">
+            <span id="capture-time"></span>
+            <span id="order-id"></span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="copy-btn" class="btn btn-primary">
+            📋 Copy to Clipboard
+          </button>
+          <button id="clear-btn" class="btn btn-secondary">
+            🗑️ Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Error state -->
+      <div id="error-state" class="state hidden">
+        <div class="error-icon">⚠️</div>
+        <p id="error-message">Something went wrong</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Remember to verify addresses before purchasing labels!</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "Depop to Pirate Ship",
+  "version": "1.0.0",
+  "description": "Copy shipping addresses from Depop orders to Pirate Ship",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.depop.com/*",
+    "https://depop.com/*",
+    "https://www.pirateship.com/*",
+    "https://pirateship.com/*",
+    "https://ship.pirateship.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.depop.com/sellinghub/sold-items/*",
+        "https://www.depop.com/sellingHub/sold-items/*",
+        "https://www.depop.com/sellinghub/orders/*",
+        "https://www.depop.com/sellingHub/orders/*",
+        "https://www.depop.com/products/*/receipt/*",
+        "https://www.depop.com/receipt/*",
+        "https://depop.com/sellinghub/sold-items/*"
+      ],
+      "js": [
+        "content/shared.js",
+        "content/depop.js"
+      ],
+      "css": [
+        "content/styles.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.pirateship.com/ship*",
+        "https://pirateship.com/ship*",
+        "https://ship.pirateship.com/ship*"
+      ],
+      "js": [
+        "content/shared.js",
+        "content/pirateship.js"
+      ],
+      "css": [
+        "content/styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "ui/popup.html",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "32": "assets/icon32.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "128": "assets/icon128.png"
+  }
+}
