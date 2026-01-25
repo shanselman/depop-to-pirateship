@@ -1,0 +1,65 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (e.g., 1.0.1)'
+        required: true
+        type: string
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Get version
+        id: version
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ inputs.version }}"
+          else
+            VERSION="${GITHUB_REF#refs/tags/v}"
+          fi
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Building version: $VERSION"
+
+      - name: Update manifest version
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          jq --arg v "$VERSION" '.version = $v' manifest.json > manifest.tmp && mv manifest.tmp manifest.json
+          cat manifest.json | grep version
+
+      - name: Package extension
+        run: |
+          mkdir -p dist
+          zip -r dist/depop-to-pirateship-v${{ steps.version.outputs.version }}.zip \
+            manifest.json \
+            background.js \
+            README.md \
+            content/ \
+            ui/ \
+            assets/
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: v${{ steps.version.outputs.version }}
+          name: Release v${{ steps.version.outputs.version }}
+          body: |
+            ## Depop to Pirate Ship Extension v${{ steps.version.outputs.version }}
+            
+            ### Installation
+            1. Download the ZIP file below
+            2. Unzip to a folder
+            3. Open `chrome://extensions` or `edge://extensions`
+            4. Enable "Developer mode"
+            5. Click "Load unpacked" and select the unzipped folder
+          files: dist/depop-to-pirateship-v${{ steps.version.outputs.version }}.zip
+          generate_release_notes: true
